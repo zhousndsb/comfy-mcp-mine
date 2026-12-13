@@ -1,0 +1,45 @@
+{
+  "_comment": "Wan 2.1 text-to-video (1.3B). Slots: __UNET__ __CLIP__ __VAE__ __POS__ __NEG__ __W__ __H__ __LEN__ __SEED__ __STEPS__ __CFG__ __SHIFT__ __FPS__ __PREFIX__",
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": { "unet_name": "__UNET__", "weight_dtype": "default" }
+  },
+  "2": { "class_type": "ModelSamplingSD3", "inputs": { "model": ["1", 0], "shift": "__SHIFT__" } },
+  "3": {
+    "class_type": "CLIPLoader",
+    "inputs": { "clip_name": "__CLIP__", "type": "wan", "device": "default" }
+  },
+  "4": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["3", 0], "text": "__POS__" } },
+  "5": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["3", 0], "text": "__NEG__" } },
+  "6": { "class_type": "VAELoader", "inputs": { "vae_name": "__VAE__" } },
+  "7": {
+    "class_type": "EmptyHunyuanLatentVideo",
+    "inputs": { "width": "__W__", "height": "__H__", "length": "__LEN__", "batch_size": 1 }
+  },
+  "8": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": ["2", 0],
+      "positive": ["4", 0],
+      "negative": ["5", 0],
+      "latent_image": ["7", 0],
+      "seed": "__SEED__",
+      "steps": "__STEPS__",
+      "cfg": "__CFG__",
+      "sampler_name": "uni_pc",
+      "scheduler": "simple",
+      "denoise": 1.0
+    }
+  },
+  "9": { "class_type": "VAEDecode", "inputs": { "samples": ["8", 0], "vae": ["6", 0] } },
+  "10": {
+    "class_type": "SaveWEBM",
+    "inputs": {
+      "images": ["9", 0],
+      "filename_prefix": "__PREFIX__",
+      "codec": "vp9",
+      "fps": "__FPS__",
+      "crf": 32.0
+    }
+  }
+}

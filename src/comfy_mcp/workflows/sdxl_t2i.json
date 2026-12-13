@@ -1,0 +1,30 @@
+{
+  "_comment": "SDXL / SD1.5 text-to-image. Slots: __CKPT__ __POS__ __NEG__ __W__ __H__ __SEED__ __STEPS__ __CFG__ __PREFIX__",
+  "1": { "class_type": "CheckpointLoaderSimple", "inputs": { "ckpt_name": "__CKPT__" } },
+  "2": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["1", 1], "text": "__POS__" } },
+  "3": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["1", 1], "text": "__NEG__" } },
+  "4": {
+    "class_type": "EmptyLatentImage",
+    "inputs": { "width": "__W__", "height": "__H__", "batch_size": 1 }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": ["1", 0],
+      "positive": ["2", 0],
+      "negative": ["3", 0],
+      "latent_image": ["4", 0],
+      "seed": "__SEED__",
+      "steps": "__STEPS__",
+      "cfg": "__CFG__",
+      "sampler_name": "euler",
+      "scheduler": "normal",
+      "denoise": 1.0
+    }
+  },
+  "6": { "class_type": "VAEDecode", "inputs": { "samples": ["5", 0], "vae": ["1", 2] } },
+  "7": {
+    "class_type": "SaveImage",
+    "inputs": { "images": ["6", 0], "filename_prefix": "__PREFIX__" }
+  }
+}

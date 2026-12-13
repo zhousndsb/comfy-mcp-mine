@@ -1,0 +1,13 @@
+# Normalize to LF in the repository; Windows checkouts get CRLF automatically.
+* text=auto eol=lf
+
+*.py   text eol=lf
+*.md   text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.gitignore text eol=lf
+
+*.png  binary
+*.jpg  binary
+*.webm binary
+*.mp4  binary
