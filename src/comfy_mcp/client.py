@@ -37,13 +37,13 @@ class ComfyClient:
 
     # ---------------------------------------------------------------- lifecycle
 
-    async def __aenter__(self) -> "ComfyClient":
+    async def __aenter__(self) -> ComfyClient:
         self._client = httpx.AsyncClient(
             base_url=self.base_url, timeout=60.0, trust_env=self._trust_env
         )
         return self
 
-    async def __aexit__(self, *exc: Any) -> None:
+    async def __aexit__(self, *exc: object) -> None:
         if self._client:
             await self._client.aclose()
             self._client = None

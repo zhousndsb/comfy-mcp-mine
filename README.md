@@ -1,5 +1,6 @@
 # comfy-mcp
 
+[![tests](https://github.com/zhousndsb/comfy-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/zhousndsb/comfy-mcp/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/badge/pypi-coming%20soon-lightgrey)]()
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)]()
 [![License](https://img.shields.io/badge/license-MIT-green)]()

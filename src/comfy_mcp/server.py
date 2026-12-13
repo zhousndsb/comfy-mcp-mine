@@ -202,7 +202,7 @@ async def generate_video(
     if seed < 0:
         seed = random.randint(0, 2**32 - 1)
 
-    frames = _video_defaults(int(round(seconds * fps)))
+    frames = _video_defaults(round(seconds * fps))
 
     async with _client() as c:
         models = await c.list_models()

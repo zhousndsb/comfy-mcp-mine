@@ -51,6 +51,10 @@ comfy_mcp = ["workflows/*.json"]
 line-length = 100
 target-version = "py310"
 
+[tool.ruff.lint]
+# PYI034: __aenter__ returning self is correct for runtime code, not a stub.
+ignore = ["PYI034"]
+
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
