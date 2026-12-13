@@ -30,10 +30,16 @@ integration ends up re-implementing the same 200 lines of glue.
 
 ## Quick start
 
+Until the first PyPI release lands, install from the repository:
+
 ```bash
-pip install comfy-mcp
+git clone https://github.com/zhousndsb/comfy-mcp
+cd comfy-mcp
+pip install .
 comfy-mcp --comfy-url http://127.0.0.1:8188
 ```
+
+Once published, `pip install comfy-mcp` will work the same way.
 
 Register it in your MCP client:
 
@@ -107,7 +113,7 @@ ComfyUI process returns a timeout error, not a dead tool call.
 ## Development
 
 ```bash
-git clone https://github.com/<you>/comfy-mcp
+git clone https://github.com/zhousndsb/comfy-mcp
 cd comfy-mcp
 pip install -e ".[dev]"
 pytest
